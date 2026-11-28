@@ -493,8 +493,16 @@
     const l = line.lines[0];
     const bits = [];
     if (l.spread) {
+      // v1.243.0 — the Spread bit is the HOME line (that is what
+      // it paints whenever the home side arrives), and a spread's
+      // two sides are one line mirrored: away +3.5 IS home -3.5.
+      // The old fallback painted the away value raw when the home
+      // side was missing, so the chip claimed the opposite line
+      // (probe cf-probe-243.cjs: pre-fix chips read "Spread 3.5"
+      // for a -3.5 home line). The fallback now mirrors the away
+      // side; with neither side there is no bit, as before.
       const h = (typeof l.spread === "object")
-        ? (l.spread.home != null ? l.spread.home : l.spread.away)
+        ? (l.spread.home != null ? l.spread.home : (l.spread.away != null ? -l.spread.away : null))
         : l.spread;
       if (h != null) bits.push({ k: "Spread", v: Number(h) === 0 ? "PK" : String(h) });
     }
@@ -679,7 +687,7 @@
     const l = line.lines[0];
     const bits = [];
     if (l.spread) {
-      const h = (typeof l.spread === "object") ? (l.spread.home != null ? l.spread.home : l.spread.away) : l.spread;
+      const h = (typeof l.spread === "object") ? (l.spread.home != null ? l.spread.home : (l.spread.away != null ? -l.spread.away : null)) : l.spread;
       if (h != null) bits.push({ k: "Spread", v: Number(h) === 0 ? "PK" : String(h) });
     }
     if (l.total != null) bits.push({ k: "O/U", v: String(l.total) });

@@ -149,10 +149,19 @@
       // BEST chips stand down instead of stating the obvious.
       const multiBook = new Set((line.lines || []).map((l) => l.book).filter(Boolean)).size > 1;
       const best = side && multiBook ? bestBearsPrices(line.lines, side) : null;
+      // v1.243.0 — a one-sided spread still paints. The gate below
+      // used to require the HOME side, so a book that shipped only
+      // the away line (the ESPN payload omits the other side, the
+      // one-sided shape v1.242.0 met on the moneyline) lost its
+      // spread rows entirely — the card showed total and ML while
+      // a real line sat in the payload (probe cf-probe-243.cjs:
+      // pre-fix the one-sided book painted no Spread rows).
+      // spreadRow already paints a missing side as the neutral
+      // dash, so the row now paints when EITHER side arrived.
       box.innerHTML = (best ? bestStrip(best, line.lines, !wireEntered) : "") + line.lines.map((l, i) =>
         '<div class="odds-card' + (wireEntered ? "" : " cf-enter") + '" style="--ni:' + Math.min(i, 12) + '">' +
         '<span class="book">' + CF.esc(l.book) + "</span>" +
-        (l.spread && l.spread.home != null ? spreadRow(l, side, best, i) : "") +
+        (l.spread && (l.spread.home != null || l.spread.away != null) ? spreadRow(l, side, best, i) : "") +
         (l.total != null ? totalRow(l, best, i) : "") +
         (l.ml ? mlRow(l, side, best, i) : "") +
         (l.url ? '<a href="' + CF.esc(CF.safeURL(l.url)) + '" target="_blank" rel="noopener" style="font-size:12px">details ↗</a>' : "") +

@@ -415,8 +415,12 @@
     const l = line.lines[0];
     const bits = [];
     if (l.spread) {
+      // v1.243.0 — mirror, don't copy, a one-sided spread (see
+      // home.js formatDeskLineBits): the Spread bit is the home
+      // line, and away +3.5 is home -3.5; the raw away value
+      // claimed the opposite line.
       const h = (typeof l.spread === "object")
-        ? (l.spread.home != null ? l.spread.home : l.spread.away)
+        ? (l.spread.home != null ? l.spread.home : (l.spread.away != null ? -l.spread.away : null))
         : l.spread;
       if (h != null) bits.push({ k: "Spread", v: Number(h) === 0 ? "PK" : String(h) });
     }
