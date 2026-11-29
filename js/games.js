@@ -426,8 +426,13 @@
     }
     if (l.total != null) bits.push({ k: "O/U", v: String(l.total) });
     if (l.ml) {
+      // v1.244.0 — no raw away fallback for the ML bit (see
+      // home.js formatDeskLineBits): the ML bit is the home
+      // price, a moneyline cannot be mirrored like a spread,
+      // so a one-sided moneyline paints no ML bit, never the
+      // opponent's price.
       const m = (typeof l.ml === "object")
-        ? (l.ml.home != null ? l.ml.home : l.ml.away)
+        ? (l.ml.home != null ? l.ml.home : null)
         : l.ml;
       if (m != null) bits.push({ k: "ML", v: String(m) });
     }

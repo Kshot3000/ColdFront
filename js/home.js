@@ -508,8 +508,19 @@
     }
     if (l.total != null) bits.push({ k: "O/U", v: String(l.total) });
     if (l.ml) {
+      // v1.244.0 — the ML bit is the HOME price, and a moneyline
+      // cannot be mirrored the way v1.243.0 mirrors a one-sided
+      // spread: the away price is the OPPONENT's price, and no
+      // arithmetic turns it into the home price (the book's
+      // margin is unknown). The old fallback painted the away
+      // value raw when the home side was missing, so the chip
+      // claimed the opponent's price (probe cf-probe-244.cjs:
+      // pre-fix chips read "ML 145" — Philadelphia's +145 — on a
+      // book that shipped no home price at all). With no home
+      // price there is no ML bit; the wire board still paints
+      // both ML rows honestly, the missing side as the dash.
       const m = (typeof l.ml === "object")
-        ? (l.ml.home != null ? l.ml.home : l.ml.away)
+        ? (l.ml.home != null ? l.ml.home : null)
         : l.ml;
       if (m != null) bits.push({ k: "ML", v: String(m) });
     }
@@ -692,7 +703,10 @@
     }
     if (l.total != null) bits.push({ k: "O/U", v: String(l.total) });
     if (l.ml) {
-      const m = (typeof l.ml === "object") ? (l.ml.home != null ? l.ml.home : l.ml.away) : l.ml;
+      // v1.244.0 — no raw away fallback for the ML bit (see
+      // formatDeskLineBits): a one-sided moneyline paints no
+      // ML bit, never the opponent's price.
+      const m = (typeof l.ml === "object") ? (l.ml.home != null ? l.ml.home : null) : l.ml;
       if (m != null) bits.push({ k: "ML", v: String(m) });
     }
     return bits.length ? { book: l.book || "Wire", bits } : null;
