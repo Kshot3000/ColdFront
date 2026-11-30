@@ -1455,7 +1455,7 @@ test('v1.61.0: crowd probability bars use the single-fill convention with a 50/5
   assert.ok(odds.includes('tick = the 50/50 line'),'the legend names the tick');
   assert.ok(!odds.includes('bar = crowd is'),'the old two-bar legend copy is gone');
   assert.ok(odds.includes('css/experience.css?v=1.221.0'),'odds.html busts the stylesheet cache');
-  assert.ok(odds.includes('js/odds.js?v=1.243.0'),'odds.html busts the odds script cache');
+  assert.ok(odds.includes('js/odds.js?v=1.245.0'),'odds.html busts the odds script cache');
   assert.ok(odds.includes('data-cf-copy="btc"'),'footer tip chip is intact');
  }finally{p.close();}
 });
@@ -2191,8 +2191,8 @@ test('v1.86.0: Polymarket volumes render as dollar-compact figures',async()=>{
  // Only odds.html loads odds.js, so only its key moves to v1.86.0. Footer
  // branding and all other cache keys are untouched.
  const html=fs.readFileSync(path.join(__dirname,'..','odds.html'),'utf8');
- assert.ok(html.includes('js/odds.js?v=1.243.0'),'odds.html carries the v1.95.0 odds.js cache key');
- assert.ok(!/odds\.js\?v=(?!1.243.0)1\.[0-9]+\.0/.test(html),'odds.html has no stale odds.js key');
+ assert.ok(html.includes('js/odds.js?v=1.245.0'),'odds.html carries the v1.95.0 odds.js cache key');
+ assert.ok(!/odds\.js\?v=(?!1.245.0)1\.[0-9]+\.0/.test(html),'odds.html has no stale odds.js key');
  assert.ok(html.includes('@kshot9000'),'the @kshot9000 attribution survives on odds.html');
  assert.ok(html.includes('data-cf-copy="btc"'),'the BTC tip chip survives on odds.html');
 });
@@ -2533,7 +2533,7 @@ test('v1.94.0: live pills carry data-freshness stamps — source AND when it was
   assert.ok(html.includes('@kshot9000'),'the @kshot9000 attribution survives on '+name+'.html');
   assert.ok(html.includes('data-cf-copy="btc"'),'the BTC tip chip survives on '+name+'.html');
  }
- const locks=[['odds.html','js/odds.js?v=1.243.0'],['games.html','js/games.js?v=1.244.0'],
+ const locks=[['odds.html','js/odds.js?v=1.245.0'],['games.html','js/games.js?v=1.244.0'],
               ['index.html','js/home.js?v=1.244.0'],['injuries.html','js/injuries.js?v=1.240.0'],
               ['news.html','js/news.js?v=1.234.0']];
  for(const [file,key] of locks){
@@ -2599,8 +2599,8 @@ test('v1.95.0: the odds ↻ button admits when it\'s working — disables, spins
   assert.ok(!/main\.css\?v=1\.(111\.0|97\.0|96\.0|95\.0|94\.0|93\.0|92\.0|91\.0|90\.0|82\.0|7[0-7])/.test(html),name+'.html has no stale main.css key');
  }
  const ohtml=fs.readFileSync(path.join(__dirname,'..','odds.html'),'utf8');
- assert.ok(ohtml.includes('js/odds.js?v=1.243.0'),'odds.html carries the v1.95.0 odds.js cache key');
- assert.ok(!/odds\.js\?v=(?!1.243.0)1\.[0-9]+\.0/.test(ohtml),'odds.html has no stale odds.js key');
+ assert.ok(ohtml.includes('js/odds.js?v=1.245.0'),'odds.html carries the v1.95.0 odds.js cache key');
+ assert.ok(!/odds\.js\?v=(?!1.245.0)1\.[0-9]+\.0/.test(ohtml),'odds.html has no stale odds.js key');
  assert.ok(ohtml.includes('@kshot9000'),'the @kshot9000 attribution survives on odds.html');
  assert.ok(ohtml.includes('data-cf-copy="btc"'),'the BTC tip chip survives on odds.html');
 });
@@ -3139,7 +3139,7 @@ test('v1.108.0: footer spacing, season-log header, 404 title, prediction toggle,
 });
 
 test('v1.108.0: every changed script carries the release cache key on every page',async()=>{
- const changed=[['js/common.js','1.239.0'],['js/api.js','1.228.0'],['js/home.js','1.244.0'],['js/games.js','1.244.0'],['js/odds.js','1.243.0'],['js/news.js','1.234.0'],['js/injuries.js','1.240.0'],['js/team.js','1.223.0']];
+ const changed=[['js/common.js','1.239.0'],['js/api.js','1.228.0'],['js/home.js','1.244.0'],['js/games.js','1.244.0'],['js/odds.js','1.245.0'],['js/news.js','1.234.0'],['js/injuries.js','1.240.0'],['js/team.js','1.223.0']];
  const pages={index:['js/common.js','js/api.js','js/home.js'],games:['js/common.js','js/api.js','js/games.js'],odds:['js/common.js','js/api.js','js/odds.js'],news:['js/common.js','js/api.js','js/news.js'],injuries:['js/common.js','js/api.js','js/injuries.js'],team:['js/common.js','js/api.js','js/team.js'],stats:['js/common.js','js/api.js'],about:['js/common.js','js/api.js'],practice:['js/common.js','js/api.js'],highlights:['js/common.js','js/api.js'],'404':['js/common.js']};
  for(const [page,scripts] of Object.entries(pages)){
   const html=fs.readFileSync(path.join(__dirname,'..',page+'.html'),'utf8');
@@ -3377,7 +3377,7 @@ test('v1.115.0: the week clock stops crowning a stale pre-game scoreboard as gam
  const index=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  assert.ok(index.includes('js/home.js?v=1.244.0'),'index.html busts the home.js cache');
  const odds=fs.readFileSync(path.join(__dirname,'..','odds.html'),'utf8');
- assert.ok(odds.includes('js/odds.js?v=1.243.0'),'odds.html busts the odds.js cache');
+ assert.ok(odds.includes('js/odds.js?v=1.245.0'),'odds.html busts the odds.js cache');
 });
 
 test('v1.116.0: the home wire cards wear story-aware fallback art, not one shared photo',async()=>{
@@ -3900,7 +3900,7 @@ test('v1.127.0: freshness stamps wear the data\'s own age, not the paint time',a
  const pages={common:['404','about','games','highlights','index','injuries','news','odds','practice','stats','team'],
   api:['about','games','highlights','index','injuries','news','odds','practice','stats','team'],
   games:['games'],home:['index'],injuries:['injuries'],news:['news'],odds:['odds']};
- const vers={common:'1.239.0',api:'1.228.0',games:'1.244.0',home:'1.244.0',injuries:'1.240.0',news:'1.234.0',odds:'1.243.0'};
+ const vers={common:'1.239.0',api:'1.228.0',games:'1.244.0',home:'1.244.0',injuries:'1.240.0',news:'1.234.0',odds:'1.245.0'};
  for(const [f,ns] of Object.entries(pages))for(const name of ns){
   const html=fs.readFileSync(path.join(__dirname,'..',name+'.html'),'utf8');
   const v=vers[f],ve=v.replace(/\./g,'\\.');
@@ -4584,7 +4584,7 @@ test('v1.143.0: the odds wire-empty CTA gets its own row instead of shattering t
   assert.ok(html.includes('@kshot9000'), 'the @kshot9000 attribution survives on ' + name + '.html');
  }
  const ohtml = fs.readFileSync(path.join(__dirname, '..', 'odds.html'), 'utf8');
- assert.ok(ohtml.includes('js/odds.js?v=1.243.0'), 'odds.html busts the odds.js cache');
+ assert.ok(ohtml.includes('js/odds.js?v=1.245.0'), 'odds.html busts the odds.js cache');
 });
 
 test('v1.144.0: the mobile feed banner reads as one sentence, the age stamp stays whole', async () => {
@@ -5240,7 +5240,7 @@ test('v1.162.0: every table header names its column for screen readers', async (
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.163.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.162.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.162.0');
  for (const name of pages) {
   const html = fs.readFileSync(path.join(__dirname, '../' + name + '.html'), 'utf8');
   assert.ok(html.includes('css/main.css?v=1.206.0'), name + '.html keeps main.css 1.206.0');
@@ -5297,7 +5297,7 @@ test('v1.163.0: the season log box-score link is a chip, not a bare fragment', a
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.163.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.162.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.162.0');
  // Footer branding untouched by this release.
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
@@ -5368,7 +5368,7 @@ test('v1.164.0: every table names itself for screen readers', async () => {
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.190.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.198.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.198.0');
  for (const name of pages) {
   const html = fs.readFileSync(path.join(__dirname, '../' + name + '.html'), 'utf8');
   assert.ok(html.includes('css/main.css?v=1.206.0'), name + '.html keeps main.css 1.206.0');
@@ -5413,7 +5413,7 @@ test('v1.165.0: headlines balance their lines instead of stranding a last word',
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.190.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.198.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.198.0');
  // Footer branding untouched by this release.
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
@@ -6735,7 +6735,7 @@ test('v1.190.0: the tab keeps score — a live Bears game and today\'s final rid
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.190.0');
  const oddsHtml = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oddsHtml.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.198.0');
+ assert.ok(oddsHtml.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.198.0');
  // Footer branding untouched by this release.
  assert.ok(idxHtml.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(idxHtml.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
@@ -7404,8 +7404,8 @@ test('v1.198.0: the market remembers your last check — Polymarket movement chi
  // asset is byte-untouched (common.js 1.200.0, experience.css
  // 1.196.0, main.css 1.191.0, api.js 1.127.0).
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.198.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.198.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(oh.includes('js/common.js?v=1.239.0'), 'odds.html keeps common.js 1.200.0');
  assert.ok(oh.includes('css/experience.css?v=1.221.0'), 'odds.html keeps experience.css 1.199.0');
  // Footer branding untouched by this release.
@@ -8182,8 +8182,8 @@ test('v1.205.0: a games/odds refresh keeps the boards — a dead feed keeps ever
  assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  assert.ok(gh.includes('js/common.js?v=1.239.0'), 'games.html keeps common.js 1.200.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.216.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.216.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(oh.includes('js/common.js?v=1.239.0'), 'odds.html keeps common.js 1.200.0');
  // Footer branding untouched by this release.
  for (const [name, html] of [['games.html', gh], ['odds.html', oh]]) {
@@ -8661,7 +8661,7 @@ test('v1.213.0: the leader tables answer on a phone — the Line column rests fu
  assert.ok(sh.includes('js/stats.js?v=1.218.0'), 'stats.html pins stats.js 1.213.0');
  assert.ok(!/stats\.js\?v=(?!1\.218\.0")1\.[0-9]+\.0"/.test(sh), 'stats.html has no stale stats.js key');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.216.0 — the shared old number was not rolled by mistake');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.216.0 — the shared old number was not rolled by mistake');
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html keeps home.js 1.227.0');
  // Footer branding untouched by this release.
@@ -8884,8 +8884,8 @@ test('v1.216.0: the full odds board answers on a phone — the ML comparison res
   assert.ok(html.includes('js/common.js?v=1.239.0'), name + '.html keeps common.js 1.207.0');
  }
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.216.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0")1\.[0-9]+\.0"/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.216.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0")1\.[0-9]+\.0"/.test(oh), 'odds.html has no stale odds.js key');
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
  assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.213.0 — not an odds release');
  // Footer branding untouched by this release.
@@ -8979,7 +8979,7 @@ test('v1.217.0: the practice tracker answers on a phone — Notes ride a full-wi
  }
  assert.ok(pracHtml.includes('js/practice.js?v=1.223.0'), 'practice.html pins practice.js 1.217.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.216.0 — not a practice release');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.216.0 — not a practice release');
  const hh = fs.readFileSync(path.join(__dirname, '../highlights.html'), 'utf8');
  assert.ok(hh.includes('js/highlights.js?v=1.223.0'), 'highlights.html keeps highlights.js 1.203.0 — the shared old number was rolled only on practice.js strings');
  // Footer branding untouched by this release.
@@ -9299,7 +9299,7 @@ test('v1.226.0: the snapshot age speaks in its largest honest unit — no four-d
  assert.ok(ah.includes('js/common.js?v=1.239.0'), 'about.html keeps common.js 1.236.0');
  assert.ok(ah.includes('css/experience.css?v=1.221.0'), 'about.html keeps experience.css 1.221.0');
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — the shared old number was not rolled by mistake');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — the shared old number was not rolled by mistake');
  assert.ok(ah.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on about.html');
  assert.ok(ah.includes('@kshot9000'), 'the @kshot9000 attribution survives on about.html');
 });
@@ -9453,7 +9453,7 @@ test('v1.224.0: every stamp speaks Chicago time — no datetime renders in the v
   assert.ok(html.includes('css/experience.css?v=1.221.0'), name + '.html keeps experience.css 1.221.0');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.236.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.236.0');
  const ah = fs2.readFileSync(path.join(__dirname, '../about.html'), 'utf8');
  assert.ok(ah.includes('js/about.js?v=1.229.0'), 'about.html pins about.js 1.229.0');
  const idx = fs2.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
@@ -9720,7 +9720,7 @@ test('v1.231.0: a compact figure graduates on rounding — no "1000K" on any car
   assert.ok(!/common\.js\?v=(?!1.239.0")1\.[0-9]+\.0"/.test(html), name + '.html has no stale common.js key');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.236.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.236.0');
  assert.ok(oh.includes('js/api.js?v=1.228.0'), 'odds.html keeps api.js 1.228.0');
  assert.ok(oh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on odds.html');
  assert.ok(oh.includes('@kshot9000'), 'the @kshot9000 attribution survives on odds.html');
@@ -9779,7 +9779,7 @@ test('v1.232.0: snowfall speaks inches — the weather strip has no metric paint
  assert.ok(ih.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(ih.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
 });
 
 test('v1.235.0: a future stamp is not "1s ago" — timeAgo walks its ladder in the other direction', async () => {
@@ -9956,7 +9956,7 @@ test('v1.233.0: a folded calendar line unfolds word-perfect — no space smuggle
  assert.ok(ih.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(ih.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
 });
 
 test('v1.236.0: the lowest compact rung graduates on rounding — no plain "1000" beside "1K"', async () => {
@@ -10024,7 +10024,7 @@ test('v1.236.0: the lowest compact rung graduates on rounding — no plain "1000
   assert.ok(!/common\.js\?v=(?!1\.239\.0")1\.[0-9]+\.0"/.test(html), name + '.html has no stale common.js key');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.236.0');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.236.0');
  assert.ok(oh.includes('js/news.js?v=1.234.0') || !oh.includes('js/news.js'), 'odds.html carries no news.js pin to roll');
  assert.ok(oh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on odds.html');
  assert.ok(oh.includes('@kshot9000'), 'the @kshot9000 attribution survives on odds.html');
@@ -10119,7 +10119,7 @@ test('v1.237.0: a player who cannot play never wears the green "active" class', 
   assert.ok(html.includes('@kshot9000'), 'the @kshot9000 attribution survives on ' + name + '.html');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
 });
 
 test('v1.238.0: a partly sky wears its own glyph on the NWS path too', async () => {
@@ -10202,7 +10202,7 @@ test('v1.238.0: a partly sky wears its own glyph on the NWS path too', async () 
   assert.ok(html.includes('@kshot9000'), 'the @kshot9000 attribution survives on ' + name + '.html');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
 });
 
 test('v1.239.0: a day-to-day player coded "dtd" wears the day-to-day class', async () => {
@@ -10293,7 +10293,7 @@ test('v1.239.0: a day-to-day player coded "dtd" wears the day-to-day class', asy
   assert.ok(html.includes('@kshot9000'), 'the @kshot9000 attribution survives on ' + name + '.html');
  }
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.236.0 — not a common release for odds');
 });
 
 test('v1.240.0: a recovery story reaches the injury wire — the third INJURY_RE copy learns the recovery branch', async () => {
@@ -10400,7 +10400,7 @@ test('v1.241.0: a pick\'em line speaks PK — a level spread never paints a bare
  assert.ok(oddsJs.includes('fmtSpread(Number(v))'), 'the wire spread rows speak fmtSpread');
  assert.ok(!oddsJs.includes('CF.esc(v == null ? "—" : fmtSigned(Number(v)))'), 'the retired bare-0 spread-row paint is gone');
  assert.ok(oddsJs.includes('const shown = v == null ? "—" : fmtSigned(Number(v));'), 'the moneyline row keeps its signed paint (unchanged)');
- assert.ok(oddsJs.includes('fmtSpread(r.spread.point)'), 'the full board Spread cell speaks fmtSpread');
+ assert.ok(oddsJs.includes('fmtSpread(Number(r.spread.point))'), 'the full board Spread cell speaks fmtSpread (v1.245.0: on the guarded point)');
  assert.equal((homeJs.match(/Number\(h\) === 0 \? "PK" : String\(h\)/g) || []).length, 2, 'both home desk/pulse bits copies speak PK');
  assert.equal((gamesJs.match(/Number\(h\) === 0 \? "PK" : String\(h\)/g) || []).length, 1, 'the games desk bits copy speaks PK');
  assert.ok(!homeJs.includes('k: "Spread", v: String(h)'), 'no home bits copy keeps the bare-0 paint');
@@ -10500,8 +10500,8 @@ test('v1.241.0: a pick\'em line speaks PK — a level spread never paints a bare
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  const ih2 = fs2.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  const gh2 = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.241.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.241.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(ih2.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.241.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
  assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.241.0');
@@ -10567,8 +10567,8 @@ test('v1.242.0: a missing moneyline wears no value color — the dash is neutral
  // 1.228.0, home.js 1.241.0, games.js 1.241.0, news.js 1.234.0,
  // injuries.js 1.240.0, experience.css 1.221.0).
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.242.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.242.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(oh.includes('js/common.js?v=1.239.0'), 'odds.html keeps common.js 1.239.0 — not a common release');
  assert.ok(oh.includes('js/home.js?v=1.244.0') === false, 'odds.html does not load home.js');
  assert.ok(oh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on odds.html');
@@ -10679,8 +10679,8 @@ test('v1.243.0: a one-sided spread is neither dropped nor flipped — the row pa
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  const ih2 = fs2.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  const gh2 = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html pins odds.js 1.243.0');
- assert.ok(!/odds\.js\?v=(?!1\.243\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.243.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(ih2.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.243.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
  assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.243.0');
@@ -10769,9 +10769,66 @@ test('v1.244.0: a one-sided moneyline paints no desk ML chip — the opponent pr
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
  assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.244.0');
  assert.ok(!/games\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
- assert.ok(oh.includes('js/odds.js?v=1.243.0'), 'odds.html keeps odds.js 1.243.0 — not an odds release');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html keeps odds.js 1.243.0 — not an odds release');
  for (const [html, label] of [[ih2, 'index.html'], [gh2, 'games.html']]) {
   assert.ok(html.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on ' + label);
   assert.ok(html.includes('@kshot9000'), 'the @kshot9000 attribution survives on ' + label);
  }
+});
+
+test('v1.245.0: a spreads outcome with no point paints no line — a missing point is not a pick\'em', async () => {
+ // The Odds API full board's Spread cell fed r.spread.point to
+ // fmtSpread raw. fmtSpread's pick'em check is Number(v) === 0
+ // (v1.241.0), and Number(null) IS 0 — so a book whose spreads
+ // outcome shipped a price but a null point painted "PK (-110)",
+ // a real pick'em line the book never shipped; a point omitted
+ // entirely fell through fmtSigned and painted the literal word
+ // "undefined (-110)". Proven rendered by probe cf-probe-245.cjs
+ // (pre-fix rows: NullPoint "PK (-110)", NoPoint "undefined
+ // (-110)"; post-fix both "—", the real-PK and -3.5 controls
+ // byte-identical, errors []). The cell's neighbours already
+ // guarded their missing values (the total's ?? "—", mlCell's
+ // price check); the Spread cell now guards its point the same
+ // way — only a finite point paints.
+ const fs2 = require('node:fs');
+ const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+ const oddsJs = strip(fs2.readFileSync(path.join(__dirname, '../js/odds.js'), 'utf8'));
+ assert.ok(oddsJs.includes('r.spread && r.spread.point != null && Number.isFinite(Number(r.spread.point))'), 'the full board Spread cell guards its point');
+ assert.ok(oddsJs.includes('fmtSpread(Number(r.spread.point))'), 'the guarded point still speaks fmtSpread');
+ assert.ok(!oddsJs.includes('fmtSpread(r.spread.point)'), 'the raw unguarded point feed is retired');
+ // Rendered phase — one board, four books: null point, omitted
+ // point, a real pick'em (point 0) and a real -3.5.
+ const f = await page('odds');
+ try {
+  const book = (key, title, outcome) => ({ key, title, last_update: '2026-09-26T02:00:00Z', markets: [
+   { key: 'spreads', outcomes: [outcome, { name: 'Philadelphia Eagles', price: -110, point: 3.5 }] },
+   { key: 'totals', outcomes: [{ name: 'Over', price: -110, point: 44.5 }, { name: 'Under', price: -110, point: 44.5 }] },
+   { key: 'h2h', outcomes: [{ name: 'Chicago Bears', price: -150 }, { name: 'Philadelphia Eagles', price: 130 }] },
+  ] });
+  f.w.CF.API.getOddsApi = async () => [{ home_team: 'Chicago Bears', away_team: 'Philadelphia Eagles', commence_time: '2026-09-28T23:15:00Z', bookmakers: [
+   book('nullpoint', 'NullPoint', { name: 'Chicago Bears', price: -110, point: null }),
+   book('nopoint', 'NoPoint', { name: 'Chicago Bears', price: -110 }),
+   book('realpk', 'RealPK', { name: 'Chicago Bears', price: -110, point: 0 }),
+   book('real35', 'Real35', { name: 'Chicago Bears', price: -110, point: -3.5 }),
+  ] }];
+  f.w.document.querySelector('#odds-key').value = 'test-key';
+  f.w.document.querySelector('#odds-key-go').click();
+  await settle(500);
+  const cells = [...f.w.document.querySelectorAll('#oddsapi-board tbody tr')].map((r) => r.querySelectorAll('td')[1].textContent.trim());
+  assert.equal(cells.length, 4, 'the full board paints all four books');
+  assert.equal(cells[0], '—', 'a null point paints the dash, not a pick\'em');
+  assert.equal(cells[1], '—', 'an omitted point paints the dash, not "undefined"');
+  assert.ok(cells[2].includes('PK (-110)'), 'a real point of 0 still speaks PK with its price');
+  assert.ok(cells[3].includes('-3.5 (-110)'), 'a real line paints exactly as before');
+  assert.deepEqual(f.errors, []);
+ } finally { f.close(); }
+ // Cache-bust pins: odds.js moves to 1.245.0 on odds.html only;
+ // every other asset byte-untouched (home.js 1.244.0, games.js
+ // 1.244.0, common.js 1.239.0, api.js 1.228.0, news.js 1.234.0,
+ // injuries.js 1.240.0, experience.css 1.221.0).
+ const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
+ assert.ok(oh.includes('js/odds.js?v=1.245.0'), 'odds.html pins odds.js 1.245.0');
+ assert.ok(!/odds\.js\?v=(?!1\.245\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
+ assert.ok(oh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on odds.html');
+ assert.ok(oh.includes('@kshot9000'), 'the @kshot9000 attribution survives on odds.html');
 });

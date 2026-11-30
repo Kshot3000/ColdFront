@@ -433,8 +433,21 @@
           const isB = mBest && ((bearsSideFull === "home" && o === r.home) || (bearsSideFull === "away" && o === r.away));
           return '<span class="mlx' + (isB ? " best" : "") + '">' + CF.esc(price(o.price)) + "</span>" + (isB ? bestChip("BEST") : "");
         };
+        // v1.245.0 — a spreads outcome with no point paints the
+        // dash, never a line: the cell used to feed r.spread.point
+        // to fmtSpread raw, and fmtSpread's pick'em check is
+        // Number(v) === 0 — Number(null) IS 0, so a null point
+        // painted "PK (-110)", a real pick'em line the book never
+        // shipped, and a point omitted entirely fell through
+        // fmtSigned and painted the literal word "undefined"
+        // (probe cf-probe-245.cjs: NullPoint row "PK (-110)",
+        // NoPoint row "undefined (-110)"). The cell's neighbours
+        // already guard their missing values (the total's ?? "—",
+        // mlCell's price check); the Spread cell now guards its
+        // point the same way — only a finite point paints, and a
+        // real 0 still speaks PK exactly as v1.241.0 taught it.
         return '<tr><td class="strong">'+CF.esc(r.b.title || r.b.key)+'</td>' +
-          '<td class="num'+(sBest ? " best" : "")+'">'+(r.spread ? CF.esc(fmtSpread(r.spread.point)+" ("+price(r.spread.price)+")") : "—")+(sBest ? bestChip("BEST") : "")+'</td>' +
+          '<td class="num'+(sBest ? " best" : "")+'">'+(r.spread && r.spread.point != null && Number.isFinite(Number(r.spread.point)) ? CF.esc(fmtSpread(Number(r.spread.point))+" ("+price(r.spread.price)+")") : "—")+(sBest ? bestChip("BEST") : "")+'</td>' +
           '<td class="num">'+CF.esc(r.total?.point ?? "—")+'</td>' +
           '<td class="num">'+mlCell(r.home)+" / "+mlCell(r.away)+'</td>' +
           '<td class="dim">'+CF.esc(r.b.last_update ? CF.fmtTime(r.b.last_update) : "—")+'</td></tr>';
