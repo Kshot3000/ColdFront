@@ -412,8 +412,29 @@
       const bearsSideFull = /bears/i.test(g.home_team || "") ? "home" : "away";
       const parsed = (g.bookmakers || []).map((b) => {
         const market=(key)=>(b.markets || []).find((m)=>m.key===key)?.outcomes || [];
-        const spread=market("spreads").find((o)=>o.name===g.home_team);
-        const total=market("totals").find((o)=>o.name==="Over");
+        // v1.246.0 — a one-sided market still paints. The finds
+        // below used to look only for the HOME spread outcome and
+        // only for the Over, so a book that shipped just the away
+        // spread outcome or just the Under (the one-sided shape
+        // v1.243.0 met on the ESPN wire board) painted "—" for
+        // Spread and O/U while real numbers sat in the payload
+        // (probe cf-probe-246.cjs: pre-fix OneSided row "— | —").
+        // A spread's sides are one line mirrored (away +3.5 IS
+        // home -3.5, v1.243.0), so an away-only spread yields the
+        // home line mirrored — with NO price: the away price is
+        // the away side's price, and pairing it with the home
+        // line would claim a home price the book never shipped
+        // (the v1.244.0 moneyline lesson). The total needs no
+        // mirror at all: Over and Under outcomes carry the same
+        // point, so an Under-only market's point IS the total.
+        // The mirror fires only when the home outcome is ABSENT:
+        // a home outcome present with no point is v1.245.0's
+        // case — the book listed that side unset, and it paints
+        // the dash, never a derived line.
+        const spreadHome=market("spreads").find((o)=>o.name===g.home_team);
+        const spreadAway=market("spreads").find((o)=>o.name===g.away_team);
+        const spread=spreadHome || (spreadAway && spreadAway.point != null && Number.isFinite(Number(spreadAway.point)) ? {point:-Number(spreadAway.point), price:null} : spreadHome);
+        const total=market("totals").find((o)=>o.name==="Over") || market("totals").find((o)=>o.name==="Under");
         const ml=market("h2h"),home=ml.find((o)=>o.name===g.home_team),away=ml.find((o)=>o.name===g.away_team);
         const sp = spread && spread.point != null ? Number(spread.point) : null;
         const mlSide = bearsSideFull === "home" ? home : away;
