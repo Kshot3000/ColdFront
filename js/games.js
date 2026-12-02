@@ -340,9 +340,22 @@
           '<span class="box-num' + (isWin ? " win" : "") + (score == null ? " tbd" : "") + '">' +
           (score != null ? CF.esc(score) : "–") + "</span></div>";
       };
-      const srScore = (hs != null || as_ != null)
+      // v1.247.0 — the sr-only score sentence speaks only the scores
+      // that arrived: its gate was OR, so a one-sided feed (one side's
+      // score missing — CF.API.score returns null, or undefined for an
+      // object with neither displayValue nor value) interpolated the
+      // missing side raw and a screen reader heard "Green Bay Packers
+      // null, Chicago Bears 24" while the visual duel beside it
+      // honestly painted "–" for that side (probe cf-probe-247.cjs).
+      // Both present speaks the pair as before; exactly one present
+      // names that score and says the other side has none yet.
+      const srScore = (hs != null && as_ != null)
         ? awayName + " " + as_ + ", " + homeName + " " + hs + ". "
-        : awayName + " at " + homeName + ". ";
+        : (as_ != null
+          ? awayName + " " + as_ + ", " + homeName + " no score yet. "
+          : (hs != null
+            ? awayName + " no score yet, " + homeName + " " + hs + ". "
+            : awayName + " at " + homeName + ". "));
       const duel =
         '<p class="sr-only">' + CF.esc(srScore + statusTxt + (venue ? ", " + venue : "")) + "</p>" +
         '<div class="duel box-duel" aria-hidden="true">' +

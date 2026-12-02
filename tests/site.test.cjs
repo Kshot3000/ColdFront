@@ -303,7 +303,7 @@ test('v1.149.0: the season-log empty state fits the phone scrollport instead of 
  // on games.html only.
  const gh=fs.readFileSync(path.join(__dirname,'../games.html'),'utf8');
  assert.ok(gh.includes('css/main.css?v=1.206.0'),'games.html pins main.css 1.206.0');
- assert.ok(gh.includes('js/games.js?v=1.244.0'),'games.html pins games.js 1.163.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'),'games.html pins games.js 1.163.0');
  for(const name of ['index','news','stats','odds','injuries','practice','team','about','highlights','404']){
   const html=fs.readFileSync(path.join(__dirname,'../'+name+'.html'),'utf8');
   assert.ok(html.includes('css/main.css?v=1.206.0'),name+'.html pins main.css 1.206.0');
@@ -1512,7 +1512,7 @@ test('v1.63.0: last-meeting stats stay honest when the season log has no meeting
  const ih=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  const gh=fs.readFileSync(path.join(__dirname,'..','games.html'),'utf8');
  assert.ok(ih.includes('js/home.js?v=1.244.0'),'index.html busts the home.js cache');
- assert.ok(gh.includes('js/games.js?v=1.244.0'),'games.html busts the games.js cache');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'),'games.html busts the games.js cache');
  assert.ok(ih.includes('data-cf-copy="btc"'),'footer tip chip is intact');
 });
 test('last-game box score leaders split into team blocks, Bears first, with accessible dividers',async()=>{
@@ -2073,8 +2073,8 @@ test('v1.83.0: wind reads in mph everywhere — no km/h, no inflated kickoff num
   assert.ok(!/common\.js\?v=(?!1.239.0")1\.[0-9]+\.0"/.test(html),name+'.html has no stale common.js key');
  }
  const ghtml=fs.readFileSync(path.join(__dirname,'..','games.html'),'utf8');
- assert.ok(ghtml.includes('js/games.js?v=1.244.0'),'games.html carries the v1.94.0 games.js cache key');
- assert.ok(!/games\.js\?v=(?!1.244.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
+ assert.ok(ghtml.includes('js/games.js?v=1.247.0'),'games.html carries the v1.94.0 games.js cache key');
+ assert.ok(!/games\.js\?v=(?!1.247.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
  // Footer branding must survive the release.
  assert.ok(common.includes('3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK'),'the BTC tip chip address survives in common.js');
  assert.ok(ghtml.includes('@kshot9000'),'the @kshot9000 attribution survives on games.html');
@@ -2123,8 +2123,8 @@ test('v1.84.0: sunday-desk week pill reads "WK 3", never "WK Week 3"',async()=>{
  // Only games.html loads games.js, so only its key moves — but every page
  // loads common.js and must not pick up a stale key. Footer branding survives.
  const ghtml=fs.readFileSync(path.join(__dirname,'..','games.html'),'utf8');
- assert.ok(ghtml.includes('js/games.js?v=1.244.0'),'games.html carries the v1.94.0 games.js cache key');
- assert.ok(!/games\.js\?v=(?!1.244.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
+ assert.ok(ghtml.includes('js/games.js?v=1.247.0'),'games.html carries the v1.94.0 games.js cache key');
+ assert.ok(!/games\.js\?v=(?!1.247.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
  const pages=['index','odds','games','news','injuries','stats','team','highlights','practice','about','404'];
  for(const name of pages){
   const html=fs.readFileSync(path.join(__dirname,'..',name+'.html'),'utf8');
@@ -2224,8 +2224,8 @@ test('v1.87.0: season-log date cells separate the date from kickoff with a middo
  // common.js changed this release, so its key moves to v1.89.0 everywhere. Footer
  // branding survives.
  const ghtml=fs.readFileSync(path.join(__dirname,'..','games.html'),'utf8');
- assert.ok(ghtml.includes('js/games.js?v=1.244.0'),'games.html carries the v1.94.0 games.js cache key');
- assert.ok(!/games\.js\?v=(?!1.244.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
+ assert.ok(ghtml.includes('js/games.js?v=1.247.0'),'games.html carries the v1.94.0 games.js cache key');
+ assert.ok(!/games\.js\?v=(?!1.247.0")1\.[0-9]+\.0"/.test(ghtml),'games.html has no stale games.js key');
  const pages=['index','odds','games','news','injuries','stats','team','highlights','practice','about','404'];
  for(const name of pages){
   const html=fs.readFileSync(path.join(__dirname,'..',name+'.html'),'utf8');
@@ -2533,7 +2533,7 @@ test('v1.94.0: live pills carry data-freshness stamps — source AND when it was
   assert.ok(html.includes('@kshot9000'),'the @kshot9000 attribution survives on '+name+'.html');
   assert.ok(html.includes('data-cf-copy="btc"'),'the BTC tip chip survives on '+name+'.html');
  }
- const locks=[['odds.html','js/odds.js?v=1.246.0'],['games.html','js/games.js?v=1.244.0'],
+ const locks=[['odds.html','js/odds.js?v=1.246.0'],['games.html','js/games.js?v=1.247.0'],
               ['index.html','js/home.js?v=1.244.0'],['injuries.html','js/injuries.js?v=1.240.0'],
               ['news.html','js/news.js?v=1.234.0']];
  for(const [file,key] of locks){
@@ -2842,8 +2842,8 @@ test('v1.102.0: the box-score card gets a real scoreboard header — the score i
   assert.ok(h.includes('data-cf-copy="btc"'),'the BTC tip chip survives on '+name+'.html');
  }
  const gh=fs.readFileSync(path.join(__dirname,'..','games.html'),'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'),'games.html carries the v1.102.0 games.js cache key');
- assert.ok(!/games\.js\?v=(?!1.244.0")1\.[0-9]+\.0"/.test(gh),'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'),'games.html carries the v1.102.0 games.js cache key');
+ assert.ok(!/games\.js\?v=(?!1.247.0")1\.[0-9]+\.0"/.test(gh),'games.html has no stale games.js key');
  const fh=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  assert.ok(fh.includes('3GnR…8vZK'),'the BTC tip chip address survives in the footer');
 });
@@ -3139,7 +3139,7 @@ test('v1.108.0: footer spacing, season-log header, 404 title, prediction toggle,
 });
 
 test('v1.108.0: every changed script carries the release cache key on every page',async()=>{
- const changed=[['js/common.js','1.239.0'],['js/api.js','1.228.0'],['js/home.js','1.244.0'],['js/games.js','1.244.0'],['js/odds.js','1.246.0'],['js/news.js','1.234.0'],['js/injuries.js','1.240.0'],['js/team.js','1.223.0']];
+ const changed=[['js/common.js','1.239.0'],['js/api.js','1.228.0'],['js/home.js','1.244.0'],['js/games.js','1.247.0'],['js/odds.js','1.246.0'],['js/news.js','1.234.0'],['js/injuries.js','1.240.0'],['js/team.js','1.223.0']];
  const pages={index:['js/common.js','js/api.js','js/home.js'],games:['js/common.js','js/api.js','js/games.js'],odds:['js/common.js','js/api.js','js/odds.js'],news:['js/common.js','js/api.js','js/news.js'],injuries:['js/common.js','js/api.js','js/injuries.js'],team:['js/common.js','js/api.js','js/team.js'],stats:['js/common.js','js/api.js'],about:['js/common.js','js/api.js'],practice:['js/common.js','js/api.js'],highlights:['js/common.js','js/api.js'],'404':['js/common.js']};
  for(const [page,scripts] of Object.entries(pages)){
   const html=fs.readFileSync(path.join(__dirname,'..',page+'.html'),'utf8');
@@ -3900,7 +3900,7 @@ test('v1.127.0: freshness stamps wear the data\'s own age, not the paint time',a
  const pages={common:['404','about','games','highlights','index','injuries','news','odds','practice','stats','team'],
   api:['about','games','highlights','index','injuries','news','odds','practice','stats','team'],
   games:['games'],home:['index'],injuries:['injuries'],news:['news'],odds:['odds']};
- const vers={common:'1.239.0',api:'1.228.0',games:'1.244.0',home:'1.244.0',injuries:'1.240.0',news:'1.234.0',odds:'1.246.0'};
+ const vers={common:'1.239.0',api:'1.228.0',games:'1.247.0',home:'1.244.0',injuries:'1.240.0',news:'1.234.0',odds:'1.246.0'};
  for(const [f,ns] of Object.entries(pages))for(const name of ns){
   const html=fs.readFileSync(path.join(__dirname,'..',name+'.html'),'utf8');
   const v=vers[f],ve=v.replace(/\./g,'\\.');
@@ -4693,7 +4693,7 @@ test('v1.150.0: native scrollbars go dark with the theme, and the full-board cop
  // games.js is unchanged this run, so its key stays at 1.149.0.
  const gh=fs.readFileSync(path.join(__dirname,'../games.html'),'utf8');
  assert.ok(gh.includes('css/main.css?v=1.206.0'),'games.html pins main.css 1.206.0');
- assert.ok(gh.includes('js/games.js?v=1.244.0'),'games.html keeps games.js 1.163.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'),'games.html keeps games.js 1.163.0');
  for(const name of ['index','news','stats','odds','injuries','practice','team','about','highlights','404']){
   const html=fs.readFileSync(path.join(__dirname,'../'+name+'.html'),'utf8');
   assert.ok(html.includes('css/main.css?v=1.206.0'),name+'.html pins main.css 1.206.0');
@@ -5238,7 +5238,7 @@ test('v1.162.0: every table header names its column for screen readers', async (
  // Cache keys moved with the release: games.js and odds.js
  // changed, so their keys move to 1.162.0; stylesheets did not.
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.163.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.163.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html pins odds.js 1.162.0');
  for (const name of pages) {
@@ -5295,7 +5295,7 @@ test('v1.163.0: the season log box-score link is a chip, not a bare fragment', a
   assert.ok(html.includes('css/experience.css?v=1.221.0'), name + '.html keeps experience.css 1.187.0');
  }
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.163.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.163.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html keeps odds.js 1.162.0');
  // Footer branding untouched by this release.
@@ -5366,7 +5366,7 @@ test('v1.164.0: every table names itself for screen readers', async () => {
  // Cache keys moved with the release: games.js and odds.js
  // changed, so their keys move to 1.164.0; stylesheets did not.
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.190.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.190.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html pins odds.js 1.198.0');
  for (const name of pages) {
@@ -5411,7 +5411,7 @@ test('v1.165.0: headlines balance their lines instead of stranding a last word',
   assert.ok(html.includes('css/experience.css?v=1.221.0'), name + '.html keeps experience.css 1.187.0');
  }
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.190.0');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.190.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html keeps odds.js 1.198.0');
  // Footer branding untouched by this release.
@@ -6733,7 +6733,7 @@ test('v1.190.0: the tab keeps score — a live Bears game and today\'s final rid
  const idxHtml = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idxHtml.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.190.0');
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.190.0');
+ assert.ok(gamesHtml.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.190.0');
  const oddsHtml = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oddsHtml.includes('js/odds.js?v=1.246.0'), 'odds.html keeps odds.js 1.198.0');
  // Footer branding untouched by this release.
@@ -6867,7 +6867,7 @@ test('v1.192.0: the tab icon turns live — the paw wears a red badge dot only w
  const idxHtml = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idxHtml.includes('js/home.js?v=1.244.0'), 'index.html keeps home.js 1.190.0');
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.190.0');
+ assert.ok(gamesHtml.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.190.0');
  // Footer branding untouched by this release.
  assert.ok(idxHtml.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(idxHtml.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
@@ -6939,8 +6939,8 @@ test('v1.193.0: the board\'s no-games day offers the next Bears game — one tap
  // games.html; every other asset is byte-untouched
  // (common.js 1.192.0, main.css 1.191.0, home.js 1.190.0).
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.197.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gamesHtml), 'games.html has no stale games.js key');
+ assert.ok(gamesHtml.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.197.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gamesHtml), 'games.html has no stale games.js key');
  assert.ok(gamesHtml.includes('js/common.js?v=1.239.0'), 'games.html keeps common.js 1.192.0');
  assert.ok(gamesHtml.includes('css/main.css?v=1.206.0'), 'games.html keeps main.css 1.206.0');
  const idxHtml = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
@@ -7039,7 +7039,7 @@ test('v1.194.0: the next game joins your calendar — the hero offers a real .ic
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.199.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(idx), 'index.html has no stale home.js key');
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.197.0');
+ assert.ok(gamesHtml.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.197.0');
  // Footer branding untouched by this release.
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(idx.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
@@ -7151,7 +7151,7 @@ test('v1.195.0: the game leaves with the fan — the hero Share button sends a f
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.199.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(idx), 'index.html has no stale home.js key');
  const gamesHtml = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gamesHtml.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.197.0');
+ assert.ok(gamesHtml.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.197.0');
  // Footer branding untouched by this release.
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(idx.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
@@ -7244,8 +7244,8 @@ test('v1.196.0: the desk plans the Sunday too — the Games Sunday desk carries 
   assert.ok(html.includes('js/common.js?v=1.239.0'), name + '.html keeps common.js 1.200.0');
   assert.ok(html.includes('css/main.css?v=1.206.0'), name + '.html keeps main.css 1.206.0');
  }
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.197.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.197.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html keeps home.js 1.199.0');
  // Footer branding untouched by this release.
@@ -7339,8 +7339,8 @@ test('v1.197.0: the front travels — kickoff weather follows the Bears on the r
   assert.ok(html.includes('css/main.css?v=1.206.0'), name + '.html keeps main.css 1.206.0');
  }
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.197.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.197.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.199.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(idx), 'index.html has no stale home.js key');
@@ -7594,7 +7594,7 @@ test('v1.200.0: the report can clear — a full-strength report paints its Clear
  assert.ok(ih.includes('js/injuries.js?v=1.240.0'), 'injuries.html pins injuries.js 1.200.0');
  assert.ok(!/injuries\.js\?v=(?!1\.240\.0")1\.[0-9]+\.0"/.test(ih), 'injuries.html has no stale injuries.js key');
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.197.0 (byte-untouched)');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.197.0 (byte-untouched)');
  // Footer branding untouched by this release.
  assert.ok(ih.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on injuries.html');
  assert.ok(ih.includes('@kshot9000'), 'the @kshot9000 attribution survives on injuries.html');
@@ -8178,8 +8178,8 @@ test('v1.205.0: a games/odds refresh keeps the boards — a dead feed keeps ever
  // own pages; every other asset is byte-untouched (common.js
  // 1.200.0, home.js 1.204.0, experience.css 1.199.0).
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.205.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.205.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  assert.ok(gh.includes('js/common.js?v=1.239.0'), 'games.html keeps common.js 1.200.0');
  const oh = fs.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html pins odds.js 1.216.0');
@@ -8655,8 +8655,8 @@ test('v1.213.0: the leader tables answer on a phone — the Line column rests fu
   assert.ok(html.includes('js/common.js?v=1.239.0'), name + '.html keeps common.js 1.207.0');
  }
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.213.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.213.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  const sh = fs.readFileSync(path.join(__dirname, '../stats.html'), 'utf8');
  assert.ok(sh.includes('js/stats.js?v=1.218.0'), 'stats.html pins stats.js 1.213.0');
  assert.ok(!/stats\.js\?v=(?!1\.218\.0")1\.[0-9]+\.0"/.test(sh), 'stats.html has no stale stats.js key');
@@ -8742,7 +8742,7 @@ test('v1.214.0: the Games page answers on a phone — the season log score/resul
   assert.ok(html.includes('js/common.js?v=1.239.0'), name + '.html keeps common.js 1.207.0');
  }
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.213.0 — CSS-only release');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.213.0 — CSS-only release');
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('js/home.js?v=1.244.0'), 'index.html keeps home.js 1.227.0');
  // Footer branding untouched by this release.
@@ -8887,7 +8887,7 @@ test('v1.216.0: the full odds board answers on a phone — the ML comparison res
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html pins odds.js 1.216.0');
  assert.ok(!/odds\.js\?v=(?!1\.246\.0")1\.[0-9]+\.0"/.test(oh), 'odds.html has no stale odds.js key');
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.213.0 — not an odds release');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.213.0 — not an odds release');
  // Footer branding untouched by this release.
  const idx = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
@@ -9054,7 +9054,7 @@ test('v1.218.0: the season leaders answer on a phone — the last swipe table fi
  assert.ok(sh.includes('js/stats.js?v=1.218.0'), 'stats.html pins stats.js 1.218.0');
  assert.ok(!/stats\.js\?v=(?!1\.218\.0")1\.[0-9]+\.0"/.test(sh), 'stats.html has no stale stats.js key');
  const gh = fs.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.213.0 — not a stats release');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.213.0 — not a stats release');
  const ph = fs.readFileSync(path.join(__dirname, '../practice.html'), 'utf8');
  assert.ok(ph.includes('js/practice.js?v=1.223.0'), 'practice.html keeps practice.js 1.217.0 — the shared old number was rolled only on experience.css strings');
  // Footer branding untouched by this release.
@@ -9141,8 +9141,8 @@ test('v1.219.0: a scheduled kickoff speaks Chicago time — ESPN\u2019s Eastern 
   }
  }
  const gh = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.219.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.219.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  const sh = fs2.readFileSync(path.join(__dirname, '../stats.html'), 'utf8');
  assert.ok(sh.includes('js/stats.js?v=1.218.0'), 'stats.html keeps stats.js 1.218.0');
  const idx = fs2.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
@@ -9219,8 +9219,8 @@ test('v1.222.0: a live pill states the clock once — ESPN\u2019s embedded clock
   if (name !== '404') assert.ok(html.includes('js/api.js?v=1.228.0'), name + '.html keeps api.js 1.228.0');
  }
  const gh = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.222.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.222.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0")1\.[0-9]+\.0"/.test(gh), 'games.html has no stale games.js key');
  const idx = fs2.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
  assert.ok(idx.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on index.html');
  assert.ok(idx.includes('@kshot9000'), 'the @kshot9000 attribution survives on index.html');
@@ -9355,7 +9355,7 @@ test('v1.223.0: every count noun agrees with its number — no "1 stories" on an
  // Cache-bust pins: the six touched scripts move to 1.223.0 on their own
  // pages; every other asset is byte-untouched (common.js 1.222.0,
  // experience.css 1.221.0, api.js 1.219.0, main.css 1.206.0).
- for (const [f, pin] of [['news.html', 'js/news.js?v=1.234.0'], ['injuries.html', 'js/injuries.js?v=1.240.0'], ['practice.html', 'js/practice.js?v=1.223.0'], ['highlights.html', 'js/highlights.js?v=1.223.0'], ['team.html', 'js/team.js?v=1.223.0'], ['games.html', 'js/games.js?v=1.244.0']]) {
+ for (const [f, pin] of [['news.html', 'js/news.js?v=1.234.0'], ['injuries.html', 'js/injuries.js?v=1.240.0'], ['practice.html', 'js/practice.js?v=1.223.0'], ['highlights.html', 'js/highlights.js?v=1.223.0'], ['team.html', 'js/team.js?v=1.223.0'], ['games.html', 'js/games.js?v=1.247.0']]) {
   const html = fs2.readFileSync(path.join(__dirname, '../' + f), 'utf8');
   assert.ok(html.includes(pin), f + ' pins ' + pin);
  }
@@ -9897,7 +9897,7 @@ test('v1.234.0: the wide-wire pill wears the source that served — a snapshot w
  assert.ok(nh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on news.html');
  assert.ok(nh.includes('@kshot9000'), 'the @kshot9000 attribution survives on news.html');
  const gh = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
- assert.ok(gh.includes('js/games.js?v=1.244.0'), 'games.html keeps games.js 1.223.0 — the shared old number was not rolled by mistake');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html keeps games.js 1.223.0 — the shared old number was not rolled by mistake');
 });
 
 test('v1.233.0: a folded calendar line unfolds word-perfect — no space smuggled into the event notes', async () => {
@@ -10504,8 +10504,8 @@ test('v1.241.0: a pick\'em line speaks PK — a level spread never paints a bare
  assert.ok(!/odds\.js\?v=(?!1\.246\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(ih2.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.241.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
- assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.241.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
+ assert.ok(gh2.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.241.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
  assert.ok(oh.includes('js/common.js?v=1.239.0'), 'odds.html keeps common.js 1.239.0 — not a common release');
  assert.ok(gh2.includes('js/common.js?v=1.239.0'), 'games.html keeps common.js 1.239.0 — not a common release');
  for (const [html, label] of [[oh, 'odds.html'], [ih2, 'index.html'], [gh2, 'games.html']]) {
@@ -10683,8 +10683,8 @@ test('v1.243.0: a one-sided spread is neither dropped nor flipped — the row pa
  assert.ok(!/odds\.js\?v=(?!1\.246\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(ih2.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.243.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
- assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.243.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
+ assert.ok(gh2.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.243.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
  assert.ok(oh.includes('js/common.js?v=1.239.0'), 'odds.html keeps common.js 1.239.0 — not a common release');
  assert.ok(gh2.includes('js/common.js?v=1.239.0'), 'games.html keeps common.js 1.239.0 — not a common release');
  for (const [html, label] of [[oh, 'odds.html'], [ih2, 'index.html'], [gh2, 'games.html']]) {
@@ -10767,8 +10767,8 @@ test('v1.244.0: a one-sided moneyline paints no desk ML chip — the opponent pr
  const oh = fs2.readFileSync(path.join(__dirname, '../odds.html'), 'utf8');
  assert.ok(ih2.includes('js/home.js?v=1.244.0'), 'index.html pins home.js 1.244.0');
  assert.ok(!/home\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(ih2), 'index.html has no stale home.js key');
- assert.ok(gh2.includes('js/games.js?v=1.244.0'), 'games.html pins games.js 1.244.0');
- assert.ok(!/games\.js\?v=(?!1\.244\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
+ assert.ok(gh2.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.244.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0)1\.[0-9]+\.0/.test(gh2), 'games.html has no stale games.js key');
  assert.ok(oh.includes('js/odds.js?v=1.246.0'), 'odds.html keeps odds.js 1.243.0 — not an odds release');
  for (const [html, label] of [[ih2, 'index.html'], [gh2, 'games.html']]) {
   assert.ok(html.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on ' + label);
@@ -10889,4 +10889,61 @@ test('v1.246.0: a one-sided market still paints on the full board — the away s
  assert.ok(!/odds\.js\?v=(?!1\.246\.0)1\.[0-9]+\.0/.test(oh), 'odds.html has no stale odds.js key');
  assert.ok(oh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on odds.html');
  assert.ok(oh.includes('@kshot9000'), 'the @kshot9000 attribution survives on odds.html');
+});
+
+test('v1.247.0: a one-sided box score speaks no null — the sr-only sentence names only the score that arrived', async () => {
+ // The Games box-score header's sr-only sentence gated on OR
+ // (either score present) but interpolated BOTH, so a one-sided
+ // feed painted "Green Bay Packers null, Chicago Bears 24" to a
+ // screen reader while the visual duel honestly painted "–" for
+ // the missing side. Proven rendered by probe cf-probe-247.cjs
+ // (pre-fix AwayMissing sr "…null, Chicago Bears 24", HomeMissing
+ // sr "Green Bay Packers 17, Chicago Bears null."; the two-sided
+ // and pre-game controls byte-identical, errors []).
+ const fs2 = require('node:fs');
+ const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+ const gamesJs = strip(fs2.readFileSync(path.join(__dirname, '../js/games.js'), 'utf8'));
+ assert.ok(gamesJs.includes('(hs != null && as_ != null)'), 'the sr sentence gates the pair on both scores');
+ assert.ok(gamesJs.includes('no score yet'), 'a one-sided sr sentence says the missing side has no score yet');
+ assert.ok(!gamesJs.includes('(hs != null || as_ != null)'), 'the OR gate is retired');
+ const { event } = require('./helpers.cjs');
+ const f = await page('games');
+ try {
+  const run = async (ev) => {
+   f.w.CF.API.bearsGameEvent = async () => ev;
+   const a = f.w.document.createElement('a');
+   a.href = '#boxscore'; a.dataset.boxgame = String(ev.id); a.textContent = 'Box';
+   f.w.document.body.appendChild(a); a.click(); await settle(300); a.remove();
+   const sr = f.w.document.querySelector('#boxscore .sr-only');
+   return sr ? sr.textContent.trim() : '';
+  };
+  const awayMissing = event('300', 'CHI', 'GB', 'post', '2026-09-20T17:00:00Z', 24, 17);
+  awayMissing.competitions[0].competitors[1].score = null;
+  const srA = await run(awayMissing);
+  assert.ok(srA.includes('Chicago Bears 24'), 'the arrived home score is spoken');
+  assert.ok(srA.includes('Green Bay Packers no score yet'), 'the missing away score is spoken as no score yet');
+  assert.ok(!/null|undefined/.test(srA), 'no null/undefined reaches the screen reader (away missing)');
+  const homeMissing = event('301', 'CHI', 'GB', 'post', '2026-09-20T17:00:00Z', 24, 17);
+  homeMissing.competitions[0].competitors[0].score = null;
+  const srH = await run(homeMissing);
+  assert.ok(srH.includes('Green Bay Packers 17'), 'the arrived away score is spoken');
+  assert.ok(srH.includes('Chicago Bears no score yet'), 'the missing home score is spoken as no score yet');
+  assert.ok(!/null|undefined/.test(srH), 'no null/undefined reaches the screen reader (home missing)');
+  const srF = await run(event('302', 'CHI', 'GB', 'post', '2026-09-20T17:00:00Z', 24, 17));
+  assert.ok(srF.startsWith('Green Bay Packers 17, Chicago Bears 24.'), 'a two-sided box speaks the pair exactly as before');
+  const pre = event('303', 'CHI', 'GB', 'pre', '2026-09-28T23:15:00Z', 0, 0);
+  pre.competitions[0].competitors.forEach((c) => { c.score = null; });
+  const srP = await run(pre);
+  assert.ok(srP.startsWith('Green Bay Packers at Chicago Bears.'), 'a pre-game box speaks the matchup exactly as before');
+  assert.deepEqual(f.errors, []);
+ } finally { f.close(); }
+ // Cache-bust pins: games.js moves to 1.247.0 on games.html only;
+ // every other asset byte-untouched (home.js 1.244.0, odds.js
+ // 1.246.0, common.js 1.239.0, api.js 1.228.0, news.js 1.234.0,
+ // injuries.js 1.240.0, experience.css 1.221.0).
+ const gh = fs2.readFileSync(path.join(__dirname, '../games.html'), 'utf8');
+ assert.ok(gh.includes('js/games.js?v=1.247.0'), 'games.html pins games.js 1.247.0');
+ assert.ok(!/games\.js\?v=(?!1\.247\.0)1\.[0-9]+\.0/.test(gh), 'games.html has no stale games.js key');
+ assert.ok(gh.includes('data-cf-copy="btc"'), 'the BTC tip chip survives on games.html');
+ assert.ok(gh.includes('@kshot9000'), 'the @kshot9000 attribution survives on games.html');
 });
