@@ -1,12 +1,12 @@
 {
   "name": "the-cold-front",
-  "version": "1.18.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Independent Chicago Bears fan hub",
+  "type": "module",
+  "description": "Independent Chicago Bears fan site",
   "scripts": {
-    "test": "node --test tests/*.test.cjs"
-  },
-  "devDependencies": {
-    "jsdom": "^30.1.1"
+    "build": "node scripts/build.mjs",
+    "harvest": "node scripts/harvest.mjs",
+    "test": "node --test"
   }
 }
