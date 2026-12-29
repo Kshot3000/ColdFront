@@ -1,325 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#060d18">
-  <title>About — THE COLD FRONT</title>
-  <meta name="description" content="About THE COLD FRONT: the independent Chicago Bears winter-football fan site. The builder, their other projects, donation addresses, and the socials.">
-  <meta property="og:title" content="About — THE COLD FRONT">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://coldfronthq.com/about.html">
-  <meta property="og:image" content="https://coldfronthq.com/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="THE COLD FRONT — Chicago Bears × Midwest Winter Football">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@kshot9000">
-  <meta name="twitter:title" content="About — THE COLD FRONT">
-  <meta name="twitter:description" content="About THE COLD FRONT: the independent Chicago Bears winter-football fan site. The builder, their other projects, donation addresses, and the socials.">
-  <meta name="twitter:image" content="https://coldfronthq.com/img/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Cold Front">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=1.206.0">
-  <link rel="stylesheet" href="css/experience.css?v=1.221.0">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3316742664595468"
-       crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | The Cold Front</title>
+<meta name="description" content="Who builds The Cold Front, where its numbers come from, how it treats your data, and how to support it.">
+<meta name="theme-color" content="#0b162a">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://coldfronthq.com/about.html">
+<meta property="og:site_name" content="The Cold Front">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About | The Cold Front">
+<meta property="og:description" content="Who builds The Cold Front, where its numbers come from, how it treats your data, and how to support it.">
+<meta property="og:url" content="https://coldfronthq.com/about.html">
+<meta property="og:image" content="https://coldfronthq.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cold Front, a Chicago Bears fan site">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kshot9000">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=9a25a436">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3316742664595468" crossorigin="anonymous"></script>
 </head>
-<body>
-<canvas id="snow" aria-hidden="true"></canvas>
-
-<div class="weather-strip" data-cf-weather aria-label="Chicago field conditions"></div>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="THE COLD FRONT — home">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#101F33" stroke="#5C7A99" stroke-opacity="0.55"/>
-        <g fill="#C83803">
-          <ellipse cx="24" cy="29.5" rx="7.6" ry="6.1"/>
-          <ellipse cx="13.4" cy="21" rx="3.4" ry="4.5" transform="rotate(-18 13.4 21)"/>
-          <ellipse cx="20.4" cy="15.6" rx="3.6" ry="4.9" transform="rotate(-6 20.4 15.6)"/>
-          <ellipse cx="28.6" cy="15.6" rx="3.6" ry="4.9" transform="rotate(6 28.6 15.6)"/>
-          <ellipse cx="35.6" cy="21" rx="3.4" ry="4.5" transform="rotate(18 35.6 21)"/>
-        </g>
-        <line x1="8" y1="40.5" x2="40" y2="40.5" stroke="#E8541E" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M12 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-        <path d="M21 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-        <path d="M30 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-      </svg>
-      <span class="name">The Cold Front<small>Chicago Bears × Midwest Winter</small></span>
-    </a>
-    <button class="nav-toggle" aria-label="Toggle menu"><svg class="nt-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="nt-bar nt-top" x1="4" y1="7" x2="20" y2="7"/><line class="nt-bar nt-mid" x1="4" y1="12" x2="20" y2="12"/><line class="nt-bar nt-bot" x1="4" y1="17" x2="20" y2="17"/></svg></button>
-    <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="news.html">News</a>
-      <a href="games.html">Games</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="stats.html">Stats</a>
-      <a href="odds.html">Odds</a>
-      <a href="injuries.html">Injuries</a>
-      <a href="practice.html">Practice</a>
-      <a href="team.html">Team</a>
-      <a href="about.html">About</a>
-      <a href="https://x.com/kshot9000" target="_blank" rel="noopener" aria-label="My X profile"><span aria-hidden="true">𝕏</span><span class="nav-x-label">@kshot9000</span></a>
-    </nav>
-  </div>
+<body class="p-about">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M0 21h44v5H0z"/><path d="M3 21 11 3l8 18zM25 21l8-18 8 18z"/></svg><span>The Cold Front</span></a>
+<nav class="menu" aria-label="Main"><a href="games.html">Games</a><a href="team.html">Team</a><a href="stats.html">Stats</a><a href="news.html">News</a><a href="injuries.html">Injuries</a><a href="highlights.html">Highlights</a><a href="odds.html">Odds</a><a href="history.html">History</a></nav>
 </header>
-
-<main>
-  <div class="wrap">
-    <div class="page-intro">
-      <div class="eyebrow">About the hub</div>
-      <h1>The All-in-One Bears Fan Hub</h1>
-      <p><b>THE COLD FRONT</b> is an independent Chicago Bears fan hub — news, injuries, betting odds, game stats &amp; schedule, roster, and practice intel in one place. Built for Midwest football energy (Soldier Field cold, lake wind, orange &amp; blue grit) without the fluff. No accounts, no backend — it runs in your browser and degrades gracefully when the network goes whiteout. Unofficial. Not NFL- or Bears-affiliated.</p>
-    </div>
-
-    <div id="snap-meta" class="card pad-lg" style="margin-bottom:18px" aria-live="polite"></div>
-
-    <div class="callout info" id="why-cold-front" style="margin-top:8px">
-      <b>Why Cold Front?</b> One tab for the whole Bears week — practice whispers on Wednesday, the wire on Friday, kickoff wind on Sunday, film on Monday. Built because the feeds we love live in six different apps, and lake-effect football deserves a home that feels like Chicago: navy, orange, steel, and snow that never quite stops.
-    </div>
-
-    <div class="photo-band north-ave" aria-label="North Avenue Beach skyline" style="margin:8px 0 18px">
-      <div class="photo-band-bg" aria-hidden="true"></div>
-      <div class="photo-band-inner">
-        <div class="photo-band-copy">
-          <div class="eyebrow" style="margin:0 0 6px">North Avenue Beach</div>
-          <p class="band-line">City from the sand. Front from the lake.</p>
-          <p>Chicago skyline from the beach — the same lakefront that shapes every cold Sunday.</p>
-        </div>
-        <div class="photo-band-art" aria-hidden="true">
-          <img class="art-mark lg" src="img/paw-mark.svg" alt="" width="110" height="110" decoding="async">
-        </div>
-      </div>
-    </div>
-
-    <div class="photo-band river" aria-label="Chicago River at night">
-      <div class="photo-band-bg" aria-hidden="true"></div>
-      <div class="photo-band-inner">
-        <div class="photo-band-copy">
-          <div class="eyebrow" style="margin:0 0 6px">City of big shoulders</div>
-          <p class="band-line">Built for Chicago cold</p>
-          <p>Night river, lake wind, stadium stone.</p>
-        </div>
-        <div class="photo-band-art" aria-hidden="true">
-          <img class="art-mark lg" src="img/paw-mark.svg" alt="">
-          <img class="art-mark" src="img/jersey-54.svg" alt="">
-        </div>
-      </div>
-    </div>
-
-    <div class="city-strip city-strip-4" aria-label="Chicago city photography">
-      <div class="city-tile t-skyline">
-        <picture class="city-tile-pic">
-          <source media="(max-width: 700px)" srcset="img/chicago-skyline-night-sm.webp" type="image/webp">
-          <img class="city-tile-img" src="img/chicago-skyline-night.webp" alt="" width="1600" height="984" loading="lazy" decoding="async">
-        </picture>
-        <span class="city-tile-label">Skyline</span>
-      </div>
-      <div class="city-tile t-bean">
-        <picture class="city-tile-pic">
-          <source media="(max-width: 700px)" srcset="img/chicago-downtown-night-sm.webp" type="image/webp">
-          <img class="city-tile-img" src="img/chicago-downtown-night.webp" alt="" width="1600" height="1068" loading="lazy" decoding="async">
-        </picture>
-        <span class="city-tile-label">Millennium Park</span>
-      </div>
-      <div class="city-tile t-theatre">
-        <picture class="city-tile-pic">
-          <source media="(max-width: 700px)" srcset="img/chicago-night-alt-sm.webp" type="image/webp">
-          <img class="city-tile-img" src="img/chicago-night-alt.webp" alt="" width="1600" height="1068" loading="lazy" decoding="async">
-        </picture>
-        <span class="city-tile-label">Chicago Theatre</span>
-      </div>
-      <div class="city-tile t-lincoln-park">
-        <picture class="city-tile-pic">
-          <source media="(max-width: 700px)" srcset="img/chicago-lincoln-park-night-sm.webp" type="image/webp">
-          <img class="city-tile-img" src="img/chicago-lincoln-park-night.webp" alt="" width="1600" height="1065" loading="lazy" decoding="async">
-        </picture>
-        <span class="city-tile-label">Lincoln Park night</span>
-      </div>
-    </div>
-    <p class="photo-credit">Photo credits: Unsplash (skyline, Cloud Gate / Bean dusk, Chicago Theatre, downtown night, Navy Pier, Lincoln Park night) · Wikimedia Commons (Soldier Field, Chicago River night, lakefront winter, CTA L, Buckingham Fountain, Marina City) · field photography: U.S. Navy (CPO Alan Haraf) and U.S. Army Reserve (416th Theater Engineer Command), public domain, plus Moses8910 (CC BY-SA 4.0) for the stadium-skyline aerial. Mobile loads lighter webps via <code>&lt;picture&gt;</code>. Marks are original Cold Front SVGs — never NFL logos. See <a href="img/ATTRIBUTION.txt">img/ATTRIBUTION.txt.</a></p>
-
-    <!-- Builder -->
-    <div class="section-head">
-      <h2>Built by</h2>
-      <span class="tag">the human behind the snow</span>
-      <span class="rule"></span>
-    </div>
-    <div class="grid grid-2">
-      <div class="card pad-lg">
-        <div class="eyebrow">X / Twitter</div>
-        <h3 style="font-size:22px"><a href="https://x.com/kshot9000" target="_blank" rel="noopener" data-cf-x-handle>@kshot9000</a></h3>
-        <p class="dim" style="font-size:14px;margin-top:8px">Developer, degen, and self-appointed weather forecaster for Uptown. Posts about the projects below, the chains they live on, and — on Sundays — whatever the front did to the scoreboard.</p>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-          <a class="btn primary small" href="https://x.com/kshot9000" target="_blank" rel="noopener">𝕏 Follow on X ↗</a>
-          <a class="btn small" href="https://github.com/Kshot3000" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="card pad-lg">
-        <div class="eyebrow">Site facts</div>
-        <ul style="display:grid;gap:8px;font-size:14px;margin-top:6px">
-          <li>🧊 <b style="color:var(--snow)">Theme:</b> Midwest winter football — cold fronts, lake effect, crunchers.</li>
-          <li>📡 <b style="color:var(--snow)">Data:</b> ESPN league wire, Polymarket, Open-Meteo weather — all keyless, all in-browser.</li>
-          <li>🔌 <b style="color:var(--snow)">Offline:</b> every feed you've seen once caches to this device for the whiteouts.</li>
-          <li>🚫 <b style="color:var(--snow)">Not affiliated</b> with the NFL, the Chicago Bears, or any bookmaker. Fan-made, stats-checked, weather-obsessed.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Donations -->
-    <div class="section-head" id="donate">
-      <h2>Keep the lights on</h2>
-      <span class="tag">crypto donations · same wallets as the other sites</span>
-      <span class="rule"></span>
-    </div>
-    <p class="dim" style="max-width:640px;font-size:14px;margin-bottom:16px">
-      Hosting, data, and development cost real money — and in this economy, so does the coffee for the 6 a.m. practice watch. If the site saves you a tab or starts a bet-board argument, a little crypto goes a long way. These are the same public wallets from my other projects. Double-check before you send — crypto can't be un-sent.
-    </p>
-    <div class="grid grid-3" id="don-grid"></div>
-
-    <!-- Privacy -->
-    <div class="section-head" id="privacy">
-      <h2>Privacy</h2>
-      <span class="tag">short version</span>
-      <span class="rule"></span>
-    </div>
-    <p class="dim" style="max-width:640px;font-size:14px;margin-bottom:10px">
-      This is a static fan site — there are no accounts, no tracking profiles, and nothing you type here is sent anywhere except the provider you asked for (paste a data key and it goes only to that API; the rest stays in your browser's local storage on your device). When display ads are enabled, our ad partner (e.g. Google AdSense) may use cookies to serve and measure ads; you can opt out of personalized ads in your <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">Google ad settings</a>. Questions? Reach me at <a href="https://x.com/kshot9000" target="_blank" rel="noopener">@kshot9000.</a>
-    </p>
-
-    <!-- Projects -->
-    <div class="section-head">
-      <h2>Other projects</h2>
-      <span class="tag">from the same desk</span>
-      <span class="rule"></span>
-    </div>
-    <div class="grid grid-2" id="proj-grid"></div>
-
-    <!-- Socials -->
-    <div class="section-head">
-      <h2>All the socials</h2>
-      <span class="tag">mine + the Bears'</span>
-      <span class="rule"></span>
-    </div>
-    <div class="social-grid" id="all-socials"></div>
-
-    <!-- Data sources (BYO-key upgrades) -->
-    <div class="section-head" id="data-sources">
-      <h2>Optional data sources</h2>
-      <span class="tag">BYO-key upgrades · stored only in this browser</span>
-      <span class="rule"></span>
-    </div>
-    <p class="dim" style="max-width:640px;font-size:14px;margin-bottom:16px">
-      Everything above is keyless and works out of the box. For deeper stats, available injury reports, or a fully independent second wire, drop a free key into a box below. It lives in this browser's local storage only — it's never written to the site or shared, and it's sent only to that provider.
-    </p>
-    <div class="grid grid-3">
-      <div class="card pad-lg">
-        <div class="eyebrow">API-Sports · free tier</div>
-        <h3 style="font-size:20px">Extra stats + injury reports</h3>
-        <p class="dim" style="font-size:13.5px;margin-top:8px">When a key is set, the <a href="stats.html">stats</a> and <a href="injuries.html">injury</a> panels switch to full-season player stats and available injury reports; coverage depends on the provider. Usage and coverage depend on your plan.</p>
-        <div class="key-box" style="margin-top:14px">
-          <input id="apisports-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API-Sports key…" aria-label="API-Sports key">
-          <button class="btn small" id="apisports-save" type="button">Save key</button>
-          <button class="btn small" id="apisports-clear" type="button">Clear</button>
-        </div>
-        <p class="dim" id="apisports-state" style="font-size:12.5px;margin-top:10px"></p>
-        <a class="btn small" href="https://www.api-sports.io/" target="_blank" rel="noopener" style="margin-top:12px">Get a free API-Sports key ↗</a>
-      </div>
-      <div class="card pad-lg">
-        <div class="eyebrow">Odds API · free tier</div>
-        <h3 style="font-size:20px">Full Vegas board</h3>
-        <p class="dim" style="font-size:13.5px;margin-top:8px">The <a href="odds.html">odds page</a> already asks for a key right where it's used (subject to your plan). It stays in this browser, same as everything else — no need to set it here.</p>
-        <div class="dim" style="font-size:12.5px;margin-top:14px;line-height:1.5">
-          <b>Enterprise feeds</b> — Sportradar, Opta/Stats Perform, LSports, SportsDataIO — are real-time, low-latency feeds priced for production. They're documented as BYO-key options in the <a href="https://github.com/Kshot3000/ColdFront/blob/main/README.md" target="_blank" rel="noopener">README</a> rather than hard-wired into a static fan site.
-        </div>
-      </div>
-      <div class="card pad-lg">
-        <div class="eyebrow">TheSportsDB · free tier</div>
-        <h3 style="font-size:20px">A second, independent wire</h3>
-        <p class="dim" style="font-size:13.5px;margin-top:8px">When a key is set, <a href="games.html">standings</a>, the <a href="team.html">roster</a>, and the <a href="games.html">schedule</a> can read a completely different provider if the league wire is ever unreachable. Different company, different CDN — the site keeps working either way.</p>
-        <div class="key-box" style="margin-top:14px">
-          <input id="tsdb-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your TheSportsDB key…" aria-label="TheSportsDB key">
-          <button class="btn small" id="tsdb-save" type="button">Save key</button>
-          <button class="btn small" id="tsdb-clear" type="button">Clear</button>
-        </div>
-        <p class="dim" id="tsdb-state" style="font-size:12.5px;margin-top:10px"></p>
-        <a class="btn small" href="https://www.thesportsdb.com/api" target="_blank" rel="noopener" style="margin-top:12px">Get a free TheSportsDB key ↗</a>
-      </div>
-    </div>
-
-    <div class="callout info" style="margin-top:30px">
-      <b>Colophon:</b> hand-rolled HTML/CSS/JS, no build step, no tracker, no cookie. Fonts from Google (with system fallbacks), layered snowfall with a pause control, weather from Open-Meteo, football from the league wire, and the market from Polymarket. Source is on GitHub — fork it, fix it, tell the Bears.
-    </div>
-  </div>
+<main id="main">
+<section class="band navy"><h1>Built by a fan, for the cold months.</h1><p class="lede">The Cold Front puts the whole Bears week in one place: the next game, the season so far, who’s hurt, and what people are writing. It is independent and unofficial.</p><p class="acts"><a class="btn" href="https://x.com/kshot9000" target="_blank" rel="noopener">Follow @kshot9000 on X</a><a class="btn ghost" href="https://github.com/Kshot3000" target="_blank" rel="noopener">GitHub</a></p></section>
+<section class="band" id="donate"><h2>Support the site</h2><p>If it earns a spot on your phone, a tip helps keep it running. Check the address before you send, because crypto can’t be reversed.</p><div class="three"><div class="wallet"><h3>Bitcoin</h3><p class="addr">3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK</p><p class="acts"><button class="btn" type="button" data-copy="3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK" data-done="Bitcoin address copied. Thank you.">Copy address</button><a href="https://mempool.space/address/3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK" target="_blank" rel="noopener">View on explorer</a></p></div><div class="wallet"><h3>Ergo</h3><p class="addr">9fcM5RWnAjmP4vx5bnW6yohB6H9bLq8sJbaPLHtwZLtQPB32Pvy</p><p class="acts"><button class="btn" type="button" data-copy="9fcM5RWnAjmP4vx5bnW6yohB6H9bLq8sJbaPLHtwZLtQPB32Pvy" data-done="Ergo address copied. Thank you.">Copy address</button><a href="https://explorer.ergoplatform.com/addresses/9fcM5RWnAjmP4vx5bnW6yohB6H9bLq8sJbaPLHtwZLtQPB32Pvy" target="_blank" rel="noopener">View on explorer</a></p></div><div class="wallet"><h3>Cardano</h3><p class="addr">addr1q8hnl6vl5a6k3rw3n5g3jtte696zcl76kfatzv7gpswa9r0dj7fma6klq55y4ffm7tf0em09udnyhuk4ah92pl5x9jpqjae44v</p><p class="acts"><button class="btn" type="button" data-copy="addr1q8hnl6vl5a6k3rw3n5g3jtte696zcl76kfatzv7gpswa9r0dj7fma6klq55y4ffm7tf0em09udnyhuk4ah92pl5x9jpqjae44v" data-done="Cardano address copied. Thank you.">Copy address</button><a href="https://cardanoscan.io/addresses/addr1q8hnl6vl5a6k3rw3n5g3jtte696zcl76kfatzv7gpswa9r0dj7fma6klq55y4ffm7tf0em09udnyhuk4ah92pl5x9jpqjae44v" target="_blank" rel="noopener">View on explorer</a></p></div></div></section>
+<section class="band alt"><h2>Other projects</h2><ul class="heads projects"><li><a href="https://nightdream.xyz" target="_blank" rel="noopener">NightDream</a><span>Live Cardano token markets and a privacy-chain watchlist, with no ads.</span></li><li><a href="https://gridironui.xyz" target="_blank" rel="noopener">GridIronUI</a><span>Sports betting explained: odds, line movement and prediction market comparisons.</span></li><li><a href="https://kshot3000.github.io/Night-Messenger-/" target="_blank" rel="noopener">Night Messenger</a><span>Private direct messages on Midnight, for web and Android.</span></li><li><a href="https://kshot3000.github.io/Quantus-Muse-Builder/" target="_blank" rel="noopener">Quantus Builder</a><span>Open source apps and tools for Quantus, a post-quantum chain.</span></li><li><a href="https://kshot3000.github.io/Pearl-Muse-24-7-Ai-builder/" target="_blank" rel="noopener">Pearl Builder</a><span>More than 50 apps for Pearl: wallets, mining tools and explorers.</span></li></ul></section>
+<section class="band two"><div id="privacy"><h2>Privacy</h2><p>There are no accounts. Your score calls, favorites and snow setting stay in this browser. The site never asks for your location.</p><p>To show live scores, your browser asks ESPN directly. Videos load from YouTube when you open the highlights page. Google AdSense may use cookies to choose and measure ads, and you can change that in your <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">Google ad settings</a>.</p></div>
+<div><h2>Where the numbers come from</h2><p>Scores, rosters and injuries come from ESPN and are saved here every few hours, so pages work even when ESPN is slow. Player totals are added up from each game’s box score. Forecasts come from the National Weather Service and market prices from Polymarket.</p><p>If something is missing, the page says so.</p></div></section>
+<section class="band alt"><h2>Photos</h2><p class="fine">Soldier Field and skyline: Moses8910, <a href="https://commons.wikimedia.org/wiki/File:Soldier_Field_on_June_26,_2020.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped. Bears huddle: 416th Theater Engineer Command, U.S. Army Reserve, public domain. Lakefront in winter: Wikimedia Commons. Full list in <a href="img/ATTRIBUTION.txt">the photo credits</a>. Type is Big Shoulders, drawn for the city of Chicago, and Libre Franklin, both under the SIL Open Font License.</p></section>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-brand">
-          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#101F33" stroke="#5C7A99" stroke-opacity="0.55"/>
-            <g fill="#C83803">
-              <ellipse cx="24" cy="29.5" rx="7.6" ry="6.1"/>
-              <ellipse cx="13.4" cy="21" rx="3.4" ry="4.5" transform="rotate(-18 13.4 21)"/>
-              <ellipse cx="20.4" cy="15.6" rx="3.6" ry="4.9" transform="rotate(-6 20.4 15.6)"/>
-              <ellipse cx="28.6" cy="15.6" rx="3.6" ry="4.9" transform="rotate(6 28.6 15.6)"/>
-              <ellipse cx="35.6" cy="21" rx="3.4" ry="4.5" transform="rotate(18 35.6 21)"/>
-            </g>
-            <line x1="8" y1="40.5" x2="40" y2="40.5" stroke="#E8541E" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M12 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-            <path d="M21 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-            <path d="M30 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-          </svg>
-          <span class="name">The Cold Front</span>
-        </div>
-        <p class="foot-note">Independent fan project. Not affiliated with or endorsed by the NFL, the Chicago Bears, or any broadcaster. Odds are informational — 18+/21+ where legal. Data: ESPN, Polymarket, Open-Meteo. When a feed is unreachable, the page falls back to the last good snapshot saved on your device.</p>
-      </div>
-      <div>
-        <h3>Site</h3>
-        <ul>
-          <li><a href="news.html">News wire</a></li>
-          <li><a href="games.html">Games &amp; scoreboard</a></li>
-          <li><a href="highlights.html">Game highlights</a></li>
-          <li><a href="stats.html">Stats</a></li>
-          <li><a href="odds.html">Odds &amp; markets</a></li>
-          <li><a href="injuries.html">Injury report</a></li>
-          <li><a href="practice.html">Practice &amp; facility</a></li>
-          <li><a href="team.html">Roster</a></li>
-          <li><a href="about.html">About / donate</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Bears socials</h3>
-        <ul data-cf-socials></ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p class="foot-credit">©&nbsp;<span data-cf-year>2026</span> THE COLD FRONT · fan-made in the Midwest with 🧊 · built by <a href="https://x.com/kshot9000" target="_blank" rel="noopener" data-cf-x-handle>@kshot9000</a></p>
-      <button type="button" class="prl-chip" data-cf-copy="btc" title="Copy the BTC tip address">
-        <span class="prl-gem" aria-hidden="true">₿</span>
-        <span class="prl-label">Tip the build · BTC</span>
-        <code class="prl-addr" aria-hidden="true">3GnR…8vZK</code>
-        <span class="prl-status" role="status">Copy</span>
-      </button>
-    </div>
-  </div>
+<footer class="foot">
+<div class="cols">
+<div><p class="brand"><svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M0 21h44v5H0z"/><path d="M3 21 11 3l8 18zM25 21l8-18 8 18z"/></svg><span>The Cold Front</span></p><p>An independent Chicago Bears fan site, built by <a href="https://x.com/kshot9000" target="_blank" rel="noopener">@kshot9000</a>. It has no tie to the NFL or the Chicago Bears.</p></div>
+<nav aria-label="All pages"><ul><li><a href="games.html">Games</a></li><li><a href="team.html">Team</a></li><li><a href="stats.html">Stats</a></li><li><a href="news.html">News</a></li><li><a href="injuries.html">Injuries</a></li><li><a href="highlights.html">Highlights</a></li><li><a href="odds.html">Odds</a></li><li><a href="history.html">History</a></li><li><a href="practice.html">Visit Soldier Field</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav>
+<nav aria-label="Bears elsewhere"><ul><li><a href="https://www.chicagobears.com/" target="_blank" rel="noopener">chicagobears.com</a></li><li><a href="https://www.youtube.com/@ChicagoBears" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/chicagobears/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ChicagoBears" target="_blank" rel="noopener">X</a></li><li><a href="https://www.tiktok.com/@chicagobears" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/chicagobears" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.espn.com/nfl/team/_/name/chi/" target="_blank" rel="noopener">ESPN</a></li><li><a href="https://www.nfl.com/teams/chicago-bears/" target="_blank" rel="noopener">NFL.com</a></li></ul></nav>
+</div>
+<div class="tip"><button class="btn ghost" type="button" data-copy="3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK" data-done="Bitcoin address copied. Thank you.">Tip in bitcoin</button><a href="about.html#donate">Other ways to help</a></div>
+<p class="fine">Scores and stats come from ESPN, forecasts from the National Weather Service, market prices from Polymarket.</p>
 </footer>
-
-<script src="js/common.js?v=1.239.0"></script>
-<script src="js/snow.js?v=1.137.0"></script>
-<script src="js/api.js?v=1.228.0"></script>
-<script src="js/about.js?v=1.229.0"></script>
+<nav class="tabs" aria-label="Quick"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a><a href="games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Games</a><a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Team</a><a href="news.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>News</a><button type="button" popovertarget="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
+<div id="sheet" class="sheet" popover><nav aria-label="More pages"><a href="stats.html">Stats</a><a href="injuries.html">Injuries</a><a href="highlights.html">Highlights</a><a href="odds.html">Odds</a><a href="history.html">History</a><a href="practice.html">Visit Soldier Field</a><a href="about.html" aria-current="page">About</a></nav></div>
+<script type="module" src="js/lib/site.js?v=5264469c"></script>
 </body>
 </html>

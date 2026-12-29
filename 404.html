@@ -1,135 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="theme-color" content="#060d18">
-  <title>404 — Lost in the Snow · The Cold Front</title>
-  <script>
-  /* v1.70.0 — 404s are served from arbitrary path depths, so pin relative URLs
-     to the site root: /ColdFront/ on the github.io project URL, / on the custom
-     domain. The old hardcoded <base href="/ColdFront/"> 404'd every stylesheet,
-     script, and image on coldfronthq.com, leaving visitors a raw unstyled page.
-     Runs synchronously during parse, ahead of every relative asset below. */
-  (function () {
-    var base = document.createElement('base');
-    base.href = location.hostname === 'kshot3000.github.io' ? '/ColdFront/' : '/';
-    document.head.insertBefore(base, document.head.firstChild);
-  })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="404 — Whiteout — THE COLD FRONT">
-  <meta property="og:description" content="404 — Whiteout — THE COLD FRONT">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://coldfronthq.com/404.html">
-  <meta property="og:image" content="https://coldfronthq.com/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="THE COLD FRONT — Chicago Bears × Midwest Winter Football">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@kshot9000">
-  <meta name="twitter:title" content="404 — Whiteout — THE COLD FRONT">
-  <meta name="twitter:description" content="404 — Whiteout — THE COLD FRONT">
-  <meta name="twitter:image" content="https://coldfronthq.com/img/og-image.png">  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Cold Front">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=1.206.0">
-  <link rel="stylesheet" href="css/experience.css?v=1.221.0">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3316742664595468"
-       crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>Page not found | The Cold Front</title>
+<meta name="description" content="This page is not here.">
+<meta name="theme-color" content="#0b162a">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="The Cold Front">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found | The Cold Front">
+<meta property="og:description" content="This page is not here.">
+<meta property="og:url" content="https://coldfronthq.com/404.html">
+<meta property="og:image" content="https://coldfronthq.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cold Front, a Chicago Bears fan site">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kshot9000">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=9a25a436">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3316742664595468" crossorigin="anonymous"></script>
 </head>
-<body>
-<canvas id="snow" aria-hidden="true"></canvas>
-
-<div class="weather-strip" data-cf-weather aria-label="Chicago field conditions"></div>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="THE COLD FRONT — home">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#101F33" stroke="#5C7A99" stroke-opacity="0.55"/>
-        <g fill="#C83803">
-          <ellipse cx="24" cy="29.5" rx="7.6" ry="6.1"/>
-          <ellipse cx="13.4" cy="21" rx="3.4" ry="4.5" transform="rotate(-18 13.4 21)"/>
-          <ellipse cx="20.4" cy="15.6" rx="3.6" ry="4.9" transform="rotate(-6 20.4 15.6)"/>
-          <ellipse cx="28.6" cy="15.6" rx="3.6" ry="4.9" transform="rotate(6 28.6 15.6)"/>
-          <ellipse cx="35.6" cy="21" rx="3.4" ry="4.5" transform="rotate(18 35.6 21)"/>
-        </g>
-        <line x1="8" y1="40.5" x2="40" y2="40.5" stroke="#E8541E" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M12 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-        <path d="M21 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-        <path d="M30 40.5 h6 l-3 -6 z" fill="#E8541E"/>
-      </svg>
-      <span class="name">The Cold Front<small>Chicago Bears × Midwest Winter</small></span>
-    </a>
-    <button class="nav-toggle" aria-label="Toggle menu"><svg class="nt-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="nt-bar nt-top" x1="4" y1="7" x2="20" y2="7"/><line class="nt-bar nt-mid" x1="4" y1="12" x2="20" y2="12"/><line class="nt-bar nt-bot" x1="4" y1="17" x2="20" y2="17"/></svg></button>
-    <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="news.html">News</a>
-      <a href="games.html">Games</a>
-      <a href="highlights.html">Highlights</a>
-      <a href="stats.html">Stats</a>
-      <a href="odds.html">Odds</a>
-      <a href="injuries.html">Injuries</a>
-      <a href="practice.html">Practice</a>
-      <a href="team.html">Team</a>
-      <a href="about.html">About</a>
-      <a href="https://x.com/kshot9000" target="_blank" rel="noopener" aria-label="My X profile"><span aria-hidden="true">𝕏</span><span class="nav-x-label">@kshot9000</span></a>
-    </nav>
-  </div>
+<body class="p-404">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M0 21h44v5H0z"/><path d="M3 21 11 3l8 18zM25 21l8-18 8 18z"/></svg><span>The Cold Front</span></a>
+<nav class="menu" aria-label="Main"><a href="games.html">Games</a><a href="team.html">Team</a><a href="stats.html">Stats</a><a href="news.html">News</a><a href="injuries.html">Injuries</a><a href="highlights.html">Highlights</a><a href="odds.html">Odds</a><a href="history.html">History</a></nav>
 </header>
-
-<main>
-  <div class="wrap">
-    <div class="photo-band winter" aria-label="Winter lakefront" style="margin:18px 0 8px">
-      <div class="photo-band-bg" aria-hidden="true"></div>
-      <div class="photo-band-inner">
-        <div class="photo-band-copy">
-          <div class="eyebrow" style="margin:0 0 6px">404 · whiteout</div>
-          <p class="band-line">Visibility zero off the lakefront.</p>
-          <p>That route wandered into the front. Head back to solid ground — the hub is still warm.</p>
-        </div>
-        <div class="photo-band-art" aria-hidden="true">
-          <img class="art-mark lg" src="img/paw-mark.svg" alt="" width="110" height="110" decoding="async">
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <section class="whiteout-card" aria-label="Page not found">
-      <div class="whiteout-snow" aria-hidden="true"><span>❄</span><span>❆</span><span>❅</span></div>
-      <div class="whiteout-num" aria-hidden="true">404</div>
-      <h1>Visibility: Zero.</h1>
-      <p class="dim whiteout-copy">That page wandered off into a whiteout — visibility zero, wind chill whatever it wants. The front moved on; the page didn't. Head back to solid ground.</p>
-      <div class="whiteout-actions">
-        <a class="btn primary" href="index.html">Back to the front →</a>
-        <a class="btn" href="news.html">Read the wire</a>
-        <a class="btn" href="games.html">Check the board</a>
-      </div>
-      <p class="src-note whiteout-foot">404 · page not found · somewhere off the lakefront</p>
-    </section>
-  </div>
+<main id="main">
+<section class="band navy lost"><h1>Wide right.</h1><p>There’s no page at this address. Try the <a href="games.html">schedule</a>, the <a href="team.html">roster</a> or the <a href="index.html">home page</a>.</p></section>
 </main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-bottom">
-      <p class="foot-credit">©&nbsp;<span data-cf-year>2026</span> THE COLD FRONT · fan-made in the Midwest with 🧊 · built by <a href="https://x.com/kshot9000" target="_blank" rel="noopener" data-cf-x-handle>@kshot9000</a></p>
-      <button type="button" class="prl-chip" data-cf-copy="btc" title="Copy the BTC tip address">
-        <span class="prl-gem" aria-hidden="true">₿</span>
-        <span class="prl-label">Tip the build · BTC</span>
-        <code class="prl-addr" aria-hidden="true">3GnR…8vZK</code>
-        <span class="prl-status" role="status">Copy</span>
-      </button>
-    </div>
-  </div>
+<footer class="foot">
+<div class="cols">
+<div><p class="brand"><svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path d="M0 21h44v5H0z"/><path d="M3 21 11 3l8 18zM25 21l8-18 8 18z"/></svg><span>The Cold Front</span></p><p>An independent Chicago Bears fan site, built by <a href="https://x.com/kshot9000" target="_blank" rel="noopener">@kshot9000</a>. It has no tie to the NFL or the Chicago Bears.</p></div>
+<nav aria-label="All pages"><ul><li><a href="games.html">Games</a></li><li><a href="team.html">Team</a></li><li><a href="stats.html">Stats</a></li><li><a href="news.html">News</a></li><li><a href="injuries.html">Injuries</a></li><li><a href="highlights.html">Highlights</a></li><li><a href="odds.html">Odds</a></li><li><a href="history.html">History</a></li><li><a href="practice.html">Visit Soldier Field</a></li><li><a href="about.html">About</a></li></ul></nav>
+<nav aria-label="Bears elsewhere"><ul><li><a href="https://www.chicagobears.com/" target="_blank" rel="noopener">chicagobears.com</a></li><li><a href="https://www.youtube.com/@ChicagoBears" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/chicagobears/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/ChicagoBears" target="_blank" rel="noopener">X</a></li><li><a href="https://www.tiktok.com/@chicagobears" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/chicagobears" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.espn.com/nfl/team/_/name/chi/" target="_blank" rel="noopener">ESPN</a></li><li><a href="https://www.nfl.com/teams/chicago-bears/" target="_blank" rel="noopener">NFL.com</a></li></ul></nav>
+</div>
+<div class="tip"><button class="btn ghost" type="button" data-copy="3GnR7TWBXAB3pPztBWpNF4LMNEX5yX8vZK" data-done="Bitcoin address copied. Thank you.">Tip in bitcoin</button><a href="about.html#donate">Other ways to help</a></div>
+<p class="fine">Scores and stats come from ESPN, forecasts from the National Weather Service, market prices from Polymarket.</p>
 </footer>
-
-<script src="js/common.js?v=1.239.0"></script>
-<script src="js/snow.js?v=1.137.0"></script>
+<nav class="tabs" aria-label="Quick"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a><a href="games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Games</a><a href="team.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Team</a><a href="news.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>News</a><button type="button" popovertarget="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
+<div id="sheet" class="sheet" popover><nav aria-label="More pages"><a href="stats.html">Stats</a><a href="injuries.html">Injuries</a><a href="highlights.html">Highlights</a><a href="odds.html">Odds</a><a href="history.html">History</a><a href="practice.html">Visit Soldier Field</a><a href="about.html">About</a></nav></div>
+<script type="module" src="js/lib/site.js?v=5264469c"></script>
 </body>
 </html>
